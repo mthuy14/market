@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập hệ thống - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="login-style.css" />
+  </head>
+  <body>
+    <main class="login-wrapper">
+      <section class="login-card">
+        <!-- Logo & Tên thương hiệu -->
+        <div class="brand-header">
+          <div class="brand-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path
+                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+              ></path>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <h1 class="brand-name">Minh Tâm Mart</h1>
+            <p class="brand-sub">Siêu thị &amp; Bán lẻ</p>
+          </div>
+        </div>
+
+        <!-- Tiêu đề -->
+        <div class="login-heading">
+          <h2>Đăng nhập hệ thống</h2>
+          <p>Hệ thống Quản lý Bán hàng, Kho &amp; Doanh thu Siêu thị</p>
+        </div>
+
+        <!-- Form đăng nhập -->
+        <form class="login-form" action="#" method="post">
+          <div class="form-group">
+            <label for="username">Tên đăng nhập</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="binh.bh (Nhân viên bán hàng)"
+              autocomplete="username"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Mật khẩu</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="••••••••••••"
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" name="remember" checked />
+              <span>Ghi nhớ phiên làm việc</span>
+            </label>
+            <a href="#" class="forgot-password">Quên mật khẩu?</a>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Đăng nhập vào hệ thống
+          </button>
+        </form>
+
+        <!-- Khung phân quyền RBAC -->
+        <div class="rbac-box">
+          <p class="rbac-title">Phân quyền truy cập theo 4 vai trò (RBAC):</p>
+          <div class="rbac-roles">
+            <span class="role-badge role-pos">Bán hàng POS</span>
+            <span class="role-badge role-plain">Nhân viên kho</span>
+            <span class="role-badge role-accounting">Kế toán</span>
+            <span class="role-badge role-plain">Quản lý / GĐ</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
