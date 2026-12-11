@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bán hàng POS - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="pos.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar điều hướng -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-header">
+            <div class="brand-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h1 class="brand-name">Minh Tâm Mart</h1>
+              <p class="brand-sub">Quản lý Siêu thị</p>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="../login/log-in.html" class="nav-item active"
+              >Bán hàng POS</a
+            >
+            <a href="../production-(UC-02)/productions.html" class="nav-item"
+              >Hàng hóa &amp; Bảng giá</a
+            >
+            <a href="../customers-(UC-01)/customers.html" class="nav-item"
+              >Hồ sơ khách hàng</a
+            >
+            <a href="../discount-(UC-04)/discounting.html" class="nav-item"
+              >Duyệt chiết khấu</a
+            >
+            <a href="../storage-(UC-05)/storage.html" class="nav-item"
+              >Nhập / Xuất kho</a
+            >
+            <a href="../checking(UC-06)/checking.html" class="nav-item"
+              >Kiểm kê &amp; Cảnh báo</a
+            >
+            <a href="../dashborad-(UC-07)/dashboard.html" class="nav-item"
+              >Thống kê doanh thu</a
+            >
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="shift-info">Ca làm việc: Ca sáng</p>
+          <p class="pos-status">Quầy POS #01 &bull; Online</p>
+        </div>
+      </aside>
+
+      <!-- Nội dung chính -->
+      <div class="main-area">
+        <!-- Thanh tiêu đề trên cùng -->
+        <header class="topbar">
+          <h2 class="page-title">
+            Lập hóa đơn bán hàng &amp; Thu tiền tại quầy (POS)
+          </h2>
+          <div class="user-actions">
+            <span class="user-name">Trần Thị Bình &bull; Thu ngân</span>
+            <a href="../01-dang-nhap/login.html" class="btn-logout"
+              >Đăng xuất</a
+            >
+          </div>
+        </header>
+
+        <!-- Khung làm việc POS 2 cột -->
+        <main class="pos-content">
+          <!-- Cột trái: Tìm kiếm & Danh sách mặt hàng -->
+          <section class="card cart-panel">
+            <div class="search-bar-row">
+              <div class="barcode-input-wrap">
+                <span class="barcode-icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                    <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                    <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                    <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                    <path d="M7 8v8"></path>
+                    <path d="M11 8v8"></path>
+                    <path d="M15 8v8"></path>
+                    <path d="M17 8v8"></path>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  class="barcode-input"
+                  placeholder="Quét mã vạch (Barcode) hoặc nhập tên/SKU sản phẩm... [F2]"
+                />
+              </div>
+              <button type="button" class="btn-add-fast">+ Thêm nhanh</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="pos-table">
+                <thead>
+                  <tr>
+                    <th>Mặt hàng / SKU</th>
+                    <th class="text-center">Tồn kho</th>
+                    <th class="text-right">Đơn giá</th>
+                    <th class="text-center">Số lượng</th>
+                    <th class="text-right">Thành tiền</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="product-name">Coca-Cola Lon 330ml (SP001)</td>
+                    <td class="text-center">
+                      <span class="stock-badge stock-ok">Còn 120</span>
+                    </td>
+                    <td class="text-right unit-price">10.000 đ</td>
+                    <td class="text-center">
+                      <div class="qty-control">
+                        <button type="button" class="qty-btn" aria-label="Giảm">
+                          &minus;
+                        </button>
+                        <span class="qty-value">10</span>
+                        <button
+                          type="button"
+                          class="qty-btn qty-plus"
+                          aria-label="Tăng"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+                    <td class="text-right line-total">100.000 đ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="product-name">Gạo ST25 Túi 5kg (SP002)</td>
+                    <td class="text-center">
+                      <span class="stock-badge stock-low">Còn 12</span>
+                    </td>
+                    <td class="text-right unit-price">178.000 đ</td>
+                    <td class="text-center">
+                      <div class="qty-control">
+                        <button type="button" class="qty-btn" aria-label="Giảm">
+                          &minus;
+                        </button>
+                        <span class="qty-value">2</span>
+                        <button
+                          type="button"
+                          class="qty-btn qty-plus"
+                          aria-label="Tăng"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+                    <td class="text-right line-total">356.000 đ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="product-name">Dầu ăn Neptune 2L (SP003)</td>
+                    <td class="text-center">
+                      <span class="stock-badge stock-ok">Còn 45</span>
+                    </td>
+                    <td class="text-right unit-price">118.000 đ</td>
+                    <td class="text-center">
+                      <div class="qty-control">
+                        <button type="button" class="qty-btn" aria-label="Giảm">
+                          &minus;
+                        </button>
+                        <span class="qty-value">1</span>
+                        <button
+                          type="button"
+                          class="qty-btn qty-plus"
+                          aria-label="Tăng"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+                    <td class="text-right line-total">118.000 đ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="product-name">Sữa tươi Vinamilk 1L (SP004)</td>
+                    <td class="text-center">
+                      <span class="stock-badge stock-ok">Còn 48</span>
+                    </td>
+                    <td class="text-right unit-price">330.000 đ</td>
+                    <td class="text-center">
+                      <div class="qty-control">
+                        <button type="button" class="qty-btn" aria-label="Giảm">
+                          &minus;
+                        </button>
+                        <span class="qty-value">1</span>
+                        <button
+                          type="button"
+                          class="qty-btn qty-plus"
+                          aria-label="Tăng"
+                        >
+                          +
+                        </button>
+                      </div>
+                    </td>
+                    <td class="text-right line-total">330.000 đ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Cột phải: Thông tin thanh toán -->
+          <aside class="card payment-panel">
+            <h3 class="panel-title">Thông tin thanh toán</h3>
+
+            <!-- Thông tin khách hàng -->
+            <div class="customer-box">
+              <div class="customer-row">
+                <span class="customer-name"
+                  >KH: Nguyễn Văn An (0912345678)</span
+                >
+                <span class="vip-badge">VIP &bull; CK 5%</span>
+              </div>
+              <p class="customer-meta">
+                Chế độ giá áp dụng: Giá bán lẻ &bull; Mã HD: HD20261127-001
+              </p>
+            </div>
+
+            <!-- Tóm tắt số tiền -->
+            <div class="summary-rows">
+              <div class="summary-item">
+                <span class="summary-label">Tổng tiền hàng (14 sản phẩm)</span>
+                <span class="summary-value">904.000 đ</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Chiết khấu hạng VIP (5%)</span>
+                <span class="summary-value discount">- 45.200 đ</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-request-discount">
+              Xin duyệt chiết khấu ngoài khung
+            </button>
+
+            <!-- Tổng khách phải trả -->
+            <div class="grand-total-box">
+              <span class="grand-total-label">KHÁCH PHẢI TRẢ</span>
+              <span class="grand-total-amount">858.800 đ</span>
+            </div>
+
+            <!-- Phương thức thanh toán -->
+            <div class="payment-method-section">
+              <p class="section-label">Phương thức thanh toán</p>
+              <div class="method-grid">
+                <button type="button" class="method-btn">Tiền mặt</button>
+                <button type="button" class="method-btn active">
+                  &#10003; Chuyển khoản QR
+                </button>
+              </div>
+            </div>
+
+            <!-- Khung VietQR -->
+            <div class="qr-box">
+              <div class="qr-code-graphic" aria-label="Mã VietQR">
+                <svg viewBox="0 0 36 36" width="48" height="48" fill="#0f172a">
+                  <path
+                    d="M2 2h12v12H2V2zm3 3v6h6V5H5zm2 2h2v2H7V7zM22 2h12v12H22V2zm3 3v6h6V5h-6zm2 2h2v2h-2V7zM2 22h12v12H2V22zm3 3v6h6v-6H5zm2 2h2v2H7v-2z"
+                  ></path>
+                  <rect x="17" y="4" width="2" height="4"></rect>
+                  <rect x="17" y="10" width="2" height="4"></rect>
+                  <rect x="17" y="17" width="4" height="4"></rect>
+                  <rect x="4" y="17" width="4" height="2"></rect>
+                  <rect x="10" y="17" width="4" height="2"></rect>
+                  <rect x="23" y="17" width="4" height="2"></rect>
+                  <rect x="29" y="17" width="5" height="2"></rect>
+                  <rect x="17" y="23" width="2" height="5"></rect>
+                  <rect x="22" y="22" width="4" height="4"></rect>
+                  <rect x="28" y="22" width="6" height="3"></rect>
+                  <rect x="22" y="29" width="5" height="5"></rect>
+                  <rect x="29" y="28" width="5" height="6"></rect>
+                </svg>
+              </div>
+              <div class="qr-details">
+                <p class="qr-title">Mã VietQR động &bull; 858.800 đ</p>
+                <p class="qr-note">Nội dung: TT HD20261127-001</p>
+                <p class="qr-auto-export">
+                  Tự sinh phiếu xuất kho khi xác nhận
+                </p>
+              </div>
+            </div>
+
+            <!-- Nút thanh toán -->
+            <button type="button" class="btn-checkout">
+              THANH TOÁN &amp; IN HÓA ĐƠN
+            </button>
+          </aside>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nhập kho &amp; Xuất kho - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="storage.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar điều hướng -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-header">
+            <div class="brand-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h1 class="brand-name">Minh Tâm Mart</h1>
+              <p class="brand-sub">Quản lý Siêu thị</p>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="../POS-(UC-03)/pos.html" class="nav-item">Bán hàng POS</a>
+            <a href="../production-(UC-02)/productions.html" class="nav-item"
+              >Hàng hóa &amp; Bảng giá</a
+            >
+            <a href="../customers-(UC-01)/customers.html" class="nav-item"
+              >Hồ sơ khách hàng</a
+            >
+            <a href="../discount-(UC-04)/discounting.html" class="nav-item"
+              >Duyệt chiết khấu</a
+            >
+            <a href="../storage-(UC-05)/storage.html" class="nav-item active"
+              >Nhập / Xuất kho</a
+            >
+            <a href="../checking(UC-06)/checking.html" class="nav-item"
+              >Kiểm kê &amp; Cảnh báo</a
+            >
+            <a href="../dashborad-(UC-07)/dashboard.html" class="nav-item"
+              >Thống kê doanh thu</a
+            >
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="shift-info">Ca làm việc: Ca sáng</p>
+          <p class="pos-status">Hệ thống đồng bộ &bull; Online</p>
+        </div>
+      </aside>
+
+      <!-- Khu vực nội dung chính -->
+      <div class="main-area">
+        <!-- Topbar -->
+        <header class="topbar">
+          <h2 class="page-title">
+            Quản lý Nhập kho &amp; Xuất kho theo hóa đơn (UC-05)
+          </h2>
+          <div class="user-actions">
+            <span class="user-name">Phạm Văn Cường &bull; Nhân viên kho</span>
+            <a href="../01-dang-nhap/login.html" class="btn-logout"
+              >Đăng xuất</a
+            >
+          </div>
+        </header>
+
+        <!-- Nội dung trang -->
+        <main class="page-content">
+          <!-- Thanh tab lọc & nút tạo phiếu -->
+          <div class="toolbar">
+            <div class="filter-tabs">
+              <button type="button" class="tab-btn active">
+                Tất cả phiếu kho (18)
+              </button>
+              <button type="button" class="tab-btn">
+                Phiếu nhập kho (NHAP)
+              </button>
+              <button type="button" class="tab-btn">
+                Xuất tự động POS (XUAT)
+              </button>
+            </div>
+
+            <button type="button" class="btn-create-import">
+              + Lập phiếu nhập kho
+            </button>
+          </div>
+
+          <!-- Bố cục 2 cột: Danh sách phiếu kho & Chi tiết phiếu -->
+          <div class="warehouse-grid">
+            <!-- Cột trái: Bảng danh sách phiếu kho -->
+            <section class="card list-card">
+              <div class="table-responsive">
+                <table class="slip-table">
+                  <thead>
+                    <tr>
+                      <th>Mã phiếu</th>
+                      <th class="text-center">Loại</th>
+                      <th>NCC / Hóa đơn tham chiếu</th>
+                      <th>Người lập</th>
+                      <th class="text-center">Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="selected-row">
+                      <td class="col-code">PN-001</td>
+                      <td class="text-center">
+                        <span class="type-badge type-import">NHAP</span>
+                      </td>
+                      <td class="col-ref">NCC Nước Giải Khát ABC</td>
+                      <td class="col-creator">Phạm Văn Cường</td>
+                      <td class="text-center">
+                        <span class="status-badge status-confirmed"
+                          >Đã xác nhận</span
+                        >
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="col-code">PX-001</td>
+                      <td class="text-center">
+                        <span class="type-badge type-export">XUAT POS</span>
+                      </td>
+                      <td class="col-ref">Tự động từ HD20261127-001</td>
+                      <td class="col-creator">Hệ thống POS</td>
+                      <td class="text-center">
+                        <span class="status-badge status-confirmed"
+                          >Đã xác nhận</span
+                        >
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="col-code">PX-002</td>
+                      <td class="text-center">
+                        <span class="type-badge type-export">XUAT POS</span>
+                      </td>
+                      <td class="col-ref">Tự động từ HD20261127-002</td>
+                      <td class="col-creator">Hệ thống POS</td>
+                      <td class="text-center">
+                        <span class="status-badge status-confirmed"
+                          >Đã xác nhận</span
+                        >
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="col-code">PN-002</td>
+                      <td class="text-center">
+                        <span class="type-badge type-import">NHAP</span>
+                      </td>
+                      <td class="col-ref">NCC Lương Thực Miền Tây</td>
+                      <td class="col-creator">Phạm Văn Cường</td>
+                      <td class="text-center">
+                        <span class="status-badge status-confirmed"
+                          >Đã xác nhận</span
+                        >
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <td class="col-code">PN-003</td>
+                      <td class="text-center">
+                        <span class="type-badge type-import">NHAP</span>
+                      </td>
+                      <td class="col-ref">NCC Vinamilk Miền Bắc</td>
+                      <td class="col-creator">Phạm Văn Cường</td>
+                      <td class="text-center">
+                        <span class="status-badge status-draft"
+                          >Phiếu nháp</span
+                        >
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Cột phải: Chi tiết phiếu nhập #PN-001 -->
+            <aside class="card detail-card">
+              <div class="detail-header">
+                <h3 class="detail-title">Chi tiết Phiếu nhập #PN-001</h3>
+                <span class="status-badge status-confirmed">Đã xác nhận</span>
+              </div>
+
+              <div class="detail-meta">
+                <p>Nhà cung cấp: Công ty TNHH Nước Giải Khát ABC</p>
+                <p>
+                  Ngày lập: 27/11/2026 08:00 &bull; Người lập: Phạm Văn Cường
+                </p>
+              </div>
+
+              <div class="detail-table-wrap">
+                <table class="detail-table">
+                  <thead>
+                    <tr>
+                      <th>Mặt hàng</th>
+                      <th class="text-center">SL</th>
+                      <th class="text-right">Đơn giá nhập</th>
+                      <th class="text-right">Thành tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="item-name">Coca-Cola Lon 330ml (SP001)</td>
+                      <td class="text-center item-qty">100</td>
+                      <td class="text-right item-price">7.000 đ</td>
+                      <td class="text-right item-total">700.000 đ</td>
+                    </tr>
+
+                    <tr>
+                      <td class="item-name">Nước suối Lavie 500ml</td>
+                      <td class="text-center item-qty">120</td>
+                      <td class="text-right item-price">3.500 đ</td>
+                      <td class="text-right item-total">420.000 đ</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="total-import-box">
+                <span class="total-label">TỔNG GIÁ TRỊ NHẬP KHO</span>
+                <span class="total-amount">1.120.000 đ</span>
+              </div>
+
+              <div class="sync-notice">
+                &#10003; Đã cộng tăng tonKhaDung và cập nhật lại giá vốn bình
+                quân gia quyền.
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

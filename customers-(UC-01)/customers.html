@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ khách hàng - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="customers.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar điều hướng -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-header">
+            <div class="brand-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h1 class="brand-name">Minh Tâm Mart</h1>
+              <p class="brand-sub">Quản lý Siêu thị</p>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="../POS-(UC-03)/pos.html" class="nav-item">Bán hàng POS</a>
+            <a href="../production-(UC-02)/productions.html" class="nav-item"
+              >Hàng hóa &amp; Bảng giá</a
+            >
+            <a
+              href="../customers-(UC-01)/customers.html"
+              class="nav-item active"
+              >Hồ sơ khách hàng</a
+            >
+            <a href="../discount-(UC-04)/discounting.html" class="nav-item"
+              >Duyệt chiết khấu</a
+            >
+            <a href="../storage-(UC-05)/storage.html" class="nav-item"
+              >Nhập / Xuất kho</a
+            >
+            <a href="../checking(UC-06)/checking.html" class="nav-item"
+              >Kiểm kê &amp; Cảnh báo</a
+            >
+            <a href="../dashborad-(UC-07)/dashboard.html" class="nav-item"
+              >Thống kê doanh thu</a
+            >
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="shift-info">Ca làm việc: Ca sáng</p>
+          <p class="pos-status">Quầy POS #01 &bull; Online</p>
+        </div>
+      </aside>
+
+      <!-- Khu vực nội dung chính -->
+      <div class="main-area">
+        <!-- Topbar -->
+        <header class="topbar">
+          <h2 class="page-title">
+            Quản lý hồ sơ khách hàng &amp; Phân hạng chiết khấu (UC-02)
+          </h2>
+          <div class="user-actions">
+            <span class="user-name">Trần Thị Bình &bull; Thu ngân</span>
+            <a href="../01-dang-nhap/login.html" class="btn-logout"
+              >Đăng xuất</a
+            >
+          </div>
+        </header>
+
+        <!-- Nội dung trang -->
+        <main class="page-content">
+          <!-- 3 thẻ phân hạng chiết khấu -->
+          <section class="tier-grid">
+            <article class="tier-card">
+              <div class="tier-header">
+                <h3 class="tier-name">Khách lẻ (NKH01)</h3>
+                <span class="tier-badge badge-retail">Giá lẻ</span>
+              </div>
+              <p class="tier-rate">0% chiết khấu</p>
+              <p class="tier-desc">
+                Áp dụng Giá bán lẻ mặc định &bull; 142 hồ sơ
+              </p>
+            </article>
+
+            <article class="tier-card">
+              <div class="tier-header">
+                <h3 class="tier-name">Khách VIP (NKH02)</h3>
+                <span class="tier-badge badge-vip">Ưu đãi VIP</span>
+              </div>
+              <p class="tier-rate">5% chiết khấu tự động</p>
+              <p class="tier-desc">
+                Áp dụng Giá bán lẻ &bull; Tự động trừ khi quét POS
+              </p>
+            </article>
+
+            <article class="tier-card">
+              <div class="tier-header">
+                <h3 class="tier-name">Đại lý mua sỉ (NKH03)</h3>
+                <span class="tier-badge badge-wholesale">Giá sỉ</span>
+              </div>
+              <p class="tier-rate">8% chiết khấu tự động</p>
+              <p class="tier-desc">Áp dụng Giá bán sỉ theo chính sách đại lý</p>
+            </article>
+          </section>
+
+          <!-- Thanh tìm kiếm & bộ lọc -->
+          <div class="toolbar">
+            <div class="filter-group">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  class="search-input"
+                  placeholder="Tra cứu nhanh theo Số điện thoại hoặc Họ tên khách hàng..."
+                />
+              </div>
+
+              <div class="select-wrap">
+                <select
+                  class="filter-select"
+                  aria-label="Lọc theo nhóm khách hàng"
+                >
+                  <option value="all" selected>Nhóm khách hàng: Tất cả</option>
+                  <option value="nkh01">Nhóm khách hàng: Khách lẻ</option>
+                  <option value="nkh02">Nhóm khách hàng: VIP</option>
+                  <option value="nkh03">Nhóm khách hàng: Đại lý</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary">+ Thêm khách hàng</button>
+          </div>
+
+          <!-- Bảng danh sách khách hàng -->
+          <section class="table-card">
+            <div class="table-responsive">
+              <table class="customer-table">
+                <thead>
+                  <tr>
+                    <th>Mã KH</th>
+                    <th>Họ tên / Đơn vị</th>
+                    <th>Số điện thoại</th>
+                    <th>Địa chỉ</th>
+                    <th class="text-center">Nhóm khách</th>
+                    <th class="text-center">% CK tự động</th>
+                    <th class="text-center">Loại giá</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-id">KH000</td>
+                    <td class="col-name">Khách vãng lai tại quầy</td>
+                    <td class="col-phone">&mdash;</td>
+                    <td class="col-address">Mặc định hệ thống</td>
+                    <td class="text-center">
+                      <span class="group-badge group-retail">Khách lẻ</span>
+                    </td>
+                    <td class="text-center col-discount">0%</td>
+                    <td class="text-center col-price-type">Giá lẻ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-id">KH001</td>
+                    <td class="col-name">Nguyễn Văn An</td>
+                    <td class="col-phone">0912345678</td>
+                    <td class="col-address">Quận 1, TP.HCM</td>
+                    <td class="text-center">
+                      <span class="group-badge group-vip">VIP</span>
+                    </td>
+                    <td class="text-center col-discount">5%</td>
+                    <td class="text-center col-price-type">Giá lẻ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-id">KH002</td>
+                    <td class="col-name">Đại lý Tạp hóa Minh</td>
+                    <td class="col-phone">0988776655</td>
+                    <td class="col-address">Quận 3, TP.HCM</td>
+                    <td class="text-center">
+                      <span class="group-badge group-agency">Đại lý</span>
+                    </td>
+                    <td class="text-center col-discount">8%</td>
+                    <td class="text-center col-price-type">Giá sỉ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-id">KH003</td>
+                    <td class="col-name">Nguyễn Thị Mai Hương</td>
+                    <td class="col-phone">0903112233</td>
+                    <td class="col-address">Quận 7, TP.HCM</td>
+                    <td class="text-center">
+                      <span class="group-badge group-vip">VIP</span>
+                    </td>
+                    <td class="text-center col-discount">5%</td>
+                    <td class="text-center col-price-type">Giá lẻ</td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-id">KH004</td>
+                    <td class="col-name">Siêu thị Mini Hoàng Phát</td>
+                    <td class="col-phone">0977445566</td>
+                    <td class="col-address">Bình Thạnh, TP.HCM</td>
+                    <td class="text-center">
+                      <span class="group-badge group-agency">Đại lý</span>
+                    </td>
+                    <td class="text-center col-discount">8%</td>
+                    <td class="text-center col-price-type">Giá sỉ</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

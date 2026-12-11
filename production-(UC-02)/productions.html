@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hàng hóa &amp; Bảng giá - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="production.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar điều hướng -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-header">
+            <div class="brand-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h1 class="brand-name">Minh Tâm Mart</h1>
+              <p class="brand-sub">Quản lý Siêu thị</p>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="../POS-(UC-03)/pos.html" class="nav-item">Bán hàng POS</a>
+            <a
+              href="../production-(UC-02)/productions.html"
+              class="nav-item active"
+              >Hàng hóa &amp; Bảng giá</a
+            >
+            <a href="../customers-(UC-01)/customers.html" class="nav-item"
+              >Hồ sơ khách hàng</a
+            >
+            <a href="../discount-(UC-04)/discounting.html" class="nav-item"
+              >Duyệt chiết khấu</a
+            >
+            <a href="../storage-(UC-05)/storage.html" class="nav-item"
+              >Nhập / Xuất kho</a
+            >
+            <a href="../checking(UC-06)/checking.html" class="nav-item"
+              >Kiểm kê &amp; Cảnh báo</a
+            >
+            <a href="../dashborad-(UC-07)/dashboard.html" class="nav-item"
+              >Thống kê doanh thu</a
+            >
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="shift-info">Ca làm việc: Ca sáng</p>
+          <p class="pos-status">Quầy POS #01 &bull; Online</p>
+        </div>
+      </aside>
+
+      <!-- Khu vực nội dung chính -->
+      <div class="main-area">
+        <!-- Topbar -->
+        <header class="topbar">
+          <h2 class="page-title">Quản lý danh mục hàng hóa &amp; Bảng giá</h2>
+          <div class="user-actions">
+            <span class="user-name">Lê Minh Tuấn &bull; Quản lý</span>
+            <a href="../01-dang-nhap/login.html" class="btn-logout"
+              >Đăng xuất</a
+            >
+          </div>
+        </header>
+
+        <!-- Nội dung trang -->
+        <main class="page-content">
+          <!-- Thanh tìm kiếm & bộ lọc -->
+          <div class="toolbar">
+            <div class="filter-group">
+              <div class="search-box">
+                <span class="search-icon" aria-hidden="true">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  class="search-input"
+                  placeholder="Tìm theo mã SKU, mã vạch Barcode hoặc tên hàng..."
+                />
+              </div>
+
+              <div class="select-wrap">
+                <select class="filter-select" aria-label="Lọc theo nhóm hàng">
+                  <option value="all" selected>Nhóm hàng: Tất cả</option>
+                  <option value="do-uong">Nhóm hàng: Đồ uống</option>
+                  <option value="luong-thuc">Nhóm hàng: Lương thực</option>
+                  <option value="gia-vi">Nhóm hàng: Gia vị</option>
+                </select>
+              </div>
+
+              <div class="select-wrap">
+                <select class="filter-select" aria-label="Lọc theo trạng thái">
+                  <option value="active" selected>Trạng thái: Đang bán</option>
+                  <option value="low">Trạng thái: Sắp hết</option>
+                  <option value="stopped">Trạng thái: Ngừng KD</option>
+                  <option value="all">Trạng thái: Tất cả</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary">+ Thêm hàng hóa</button>
+          </div>
+
+          <!-- Bảng danh mục hàng hóa -->
+          <section class="table-card">
+            <div class="table-responsive">
+              <table class="product-table">
+                <thead>
+                  <tr>
+                    <th>SKU</th>
+                    <th>Mã vạch</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Nhóm hàng</th>
+                    <th class="text-right">Giá nhập</th>
+                    <th class="text-right">Giá lẻ</th>
+                    <th class="text-right">Giá sỉ</th>
+                    <th class="text-center">Tồn / Tối thiểu</th>
+                    <th class="text-center">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-sku">SP001</td>
+                    <td class="col-barcode">8934588012112</td>
+                    <td class="col-name">Coca-Cola Lon 330ml</td>
+                    <td class="col-category">Đồ uống</td>
+                    <td class="text-right col-import-price">7.000 đ</td>
+                    <td class="text-right col-retail-price">10.000 đ</td>
+                    <td class="text-right col-wholesale-price">8.500 đ</td>
+                    <td class="text-center col-stock">120 / 30</td>
+                    <td class="text-center">
+                      <span class="status-badge status-active">Đang bán</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-sku">SP002</td>
+                    <td class="col-barcode">8935001712345</td>
+                    <td class="col-name">Gạo ST25 Túi 5kg</td>
+                    <td class="col-category">Lương thực</td>
+                    <td class="text-right col-import-price">145.000 đ</td>
+                    <td class="text-right col-retail-price">178.000 đ</td>
+                    <td class="text-right col-wholesale-price">162.000 đ</td>
+                    <td class="text-center col-stock stock-warning">12 / 15</td>
+                    <td class="text-center">
+                      <span class="status-badge status-low">Sắp hết</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-sku">SP003</td>
+                    <td class="col-barcode">8934988011223</td>
+                    <td class="col-name">Dầu ăn Neptune 2L</td>
+                    <td class="col-category">Gia vị</td>
+                    <td class="text-right col-import-price">98.000 đ</td>
+                    <td class="text-right col-retail-price">118.000 đ</td>
+                    <td class="text-right col-wholesale-price">108.000 đ</td>
+                    <td class="text-center col-stock">45 / 10</td>
+                    <td class="text-center">
+                      <span class="status-badge status-active">Đang bán</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-sku">SP004</td>
+                    <td class="col-barcode">8934673123456</td>
+                    <td class="col-name">Sữa tươi Vinamilk 1L (Thùng)</td>
+                    <td class="col-category">Đồ uống</td>
+                    <td class="text-right col-import-price">285.000 đ</td>
+                    <td class="text-right col-retail-price">330.000 đ</td>
+                    <td class="text-right col-wholesale-price">305.000 đ</td>
+                    <td class="text-center col-stock">48 / 15</td>
+                    <td class="text-center">
+                      <span class="status-badge status-active">Đang bán</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-sku">SP005</td>
+                    <td class="col-barcode">8934822101122</td>
+                    <td class="col-name">Nước mắm Nam Ngư 750ml</td>
+                    <td class="col-category">Gia vị</td>
+                    <td class="text-right col-import-price">36.000 đ</td>
+                    <td class="text-right col-retail-price">45.000 đ</td>
+                    <td class="text-right col-wholesale-price">40.500 đ</td>
+                    <td class="text-center col-stock stock-warning">14 / 20</td>
+                    <td class="text-center">
+                      <span class="status-badge status-low">Sắp hết</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-sku">SP006</td>
+                    <td class="col-barcode">8935024188990</td>
+                    <td class="col-name">Cà phê G7 3in1 Hộp 21 gói</td>
+                    <td class="col-category">Đồ uống</td>
+                    <td class="text-right col-import-price">52.000 đ</td>
+                    <td class="text-right col-retail-price">66.000 đ</td>
+                    <td class="text-right col-wholesale-price">59.000 đ</td>
+                    <td class="text-center col-stock">0 / 10</td>
+                    <td class="text-center">
+                      <span class="status-badge status-stopped">Ngừng KD</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thống kê Doanh thu &amp; Lợi nhuận - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar điều hướng -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-header">
+            <div class="brand-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h1 class="brand-name">Minh Tâm Mart</h1>
+              <p class="brand-sub">Quản lý Siêu thị</p>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="../POS-(UC-03)/pos.html" class="nav-item">Bán hàng POS</a>
+            <a href="../production-(UC-02)/productions.html" class="nav-item"
+              >Hàng hóa &amp; Bảng giá</a
+            >
+            <a href="../customers-(UC-01)/customers.html" class="nav-item"
+              >Hồ sơ khách hàng</a
+            >
+            <a href="../discount-(UC-04)/discounting.html" class="nav-item"
+              >Duyệt chiết khấu</a
+            >
+            <a href="../storage-(UC-05)/storage.html" class="nav-item"
+              >Nhập / Xuất kho</a
+            >
+            <a href="../checking(UC-06)/checking.html" class="nav-item"
+              >Kiểm kê &amp; Cảnh báo</a
+            >
+            <a
+              href="../dashborad-(UC-07)/dashboard.html"
+              class="nav-item active"
+              >Thống kê doanh thu</a
+            >
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="shift-info">Ca làm việc: Ca sáng</p>
+          <p class="pos-status">Hệ thống đồng bộ &bull; Online</p>
+        </div>
+      </aside>
+
+      <!-- Khu vực nội dung chính -->
+      <div class="main-area">
+        <!-- Topbar -->
+        <header class="topbar">
+          <h2 class="page-title">
+            Thống kê Doanh thu, Giá vốn &amp; Lợi nhuận gộp (UC-07)
+          </h2>
+          <div class="user-actions">
+            <span class="user-name">Hoàng Lan Anh &bull; Ban Giám đốc</span>
+            <a href="../01-dang-nhap/login.html" class="btn-logout"
+              >Đăng xuất</a
+            >
+          </div>
+        </header>
+
+        <!-- Nội dung trang -->
+        <main class="page-content">
+          <!-- Thanh lọc & Xuất báo cáo -->
+          <div class="toolbar">
+            <div class="filter-group">
+              <select class="filter-select" aria-label="Chọn kỳ thống kê">
+                <option value="2026-11" selected>
+                  Kỳ: Tháng 11/2026 (Ngày/Tuần/Tháng)
+                </option>
+                <option value="2026-10">
+                  Kỳ: Tháng 10/2026 (Ngày/Tuần/Tháng)
+                </option>
+                <option value="2026-q4">Kỳ: Quý 4/2026</option>
+              </select>
+
+              <select class="filter-select" aria-label="Chọn nhân viên">
+                <option value="all" selected>Nhân viên: Tất cả</option>
+                <option value="binh">Nhân viên: Trần Thị Bình</option>
+                <option value="khoa">Nhân viên: Nguyễn Minh Khoa</option>
+              </select>
+
+              <select class="filter-select" aria-label="Chọn nhóm hàng">
+                <option value="all" selected>Nhóm hàng: Tất cả</option>
+                <option value="do-uong">Nhóm hàng: Đồ uống</option>
+                <option value="luong-thuc">Nhóm hàng: Lương thực</option>
+                <option value="gia-vi">Nhóm hàng: Gia vị</option>
+              </select>
+            </div>
+
+            <div class="export-group">
+              <button type="button" class="btn-export-pdf">Xuất PDF</button>
+              <button type="button" class="btn-export-excel">Xuất Excel</button>
+            </div>
+          </div>
+
+          <!-- 4 Thẻ chỉ số KPI -->
+          <section class="kpi-grid">
+            <article class="kpi-card">
+              <p class="kpi-label">Doanh thu thuần (đã trừ CK)</p>
+              <p class="kpi-value">185.600.000 đ</p>
+              <p class="kpi-sub text-green">+14,2% so với tháng trước</p>
+            </article>
+
+            <article class="kpi-card">
+              <p class="kpi-label">Tổng giá vốn hàng bán</p>
+              <p class="kpi-value">141.200.000 đ</p>
+              <p class="kpi-sub text-muted">76,1% trên doanh thu thuần</p>
+            </article>
+
+            <article class="kpi-card">
+              <p class="kpi-label">Lợi nhuận gộp</p>
+              <p class="kpi-value">44.400.000 đ</p>
+              <p class="kpi-sub text-green">Kết chuyển từ giaVonLucBan</p>
+            </article>
+
+            <article class="kpi-card">
+              <p class="kpi-label">Biên lợi nhuận gộp</p>
+              <p class="kpi-value">23,9%</p>
+              <p class="kpi-sub text-blue">Vượt mục tiêu kế hoạch (+1,9%)</p>
+            </article>
+          </section>
+
+          <!-- Khu vực biểu đồ & bảng xếp hạng 2 cột -->
+          <div class="analytics-grid">
+            <!-- Cột trái: Biểu đồ cột 6 tháng gần nhất -->
+            <section class="card chart-card">
+              <div class="chart-header">
+                <h3 class="section-title">
+                  Doanh thu thuần &amp; Lợi nhuận gộp 6 tháng gần nhất (triệu đ)
+                </h3>
+                <div class="chart-legend">
+                  <span class="legend-item">
+                    <span class="legend-dot dot-blue"></span>
+                    Doanh thu
+                  </span>
+                  <span class="legend-item">
+                    <span class="legend-dot dot-green"></span>
+                    Lãi gộp
+                  </span>
+                </div>
+              </div>
+
+              <div
+                class="bar-chart-area"
+                role="img"
+                aria-label="Biểu đồ doanh thu và lợi nhuận gộp từ tháng 6 đến tháng 11"
+              >
+                <div class="bar-group">
+                  <span class="bar-values">142 / 32</span>
+                  <div class="bars">
+                    <div class="bar bar-revenue" style="height: 68%"></div>
+                    <div class="bar bar-profit" style="height: 15.5%"></div>
+                  </div>
+                  <span class="bar-month">T6</span>
+                </div>
+
+                <div class="bar-group">
+                  <span class="bar-values">150 / 35</span>
+                  <div class="bars">
+                    <div class="bar bar-revenue" style="height: 72%"></div>
+                    <div class="bar bar-profit" style="height: 17%"></div>
+                  </div>
+                  <span class="bar-month">T7</span>
+                </div>
+
+                <div class="bar-group">
+                  <span class="bar-values">162 / 38</span>
+                  <div class="bars">
+                    <div class="bar bar-revenue" style="height: 78%"></div>
+                    <div class="bar bar-profit" style="height: 18.5%"></div>
+                  </div>
+                  <span class="bar-month">T8</span>
+                </div>
+
+                <div class="bar-group">
+                  <span class="bar-values">155 / 36</span>
+                  <div class="bars">
+                    <div class="bar bar-revenue" style="height: 74.5%"></div>
+                    <div class="bar bar-profit" style="height: 17.5%"></div>
+                  </div>
+                  <span class="bar-month">T9</span>
+                </div>
+
+                <div class="bar-group">
+                  <span class="bar-values">168 / 40</span>
+                  <div class="bars">
+                    <div class="bar bar-revenue" style="height: 81%"></div>
+                    <div class="bar bar-profit" style="height: 19.5%"></div>
+                  </div>
+                  <span class="bar-month">T10</span>
+                </div>
+
+                <div class="bar-group">
+                  <span class="bar-values">186 / 44</span>
+                  <div class="bars">
+                    <div class="bar bar-revenue" style="height: 89.5%"></div>
+                    <div class="bar bar-profit" style="height: 21.5%"></div>
+                  </div>
+                  <span class="bar-month">T11</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Cột phải: Top mặt hàng & Hiệu quả nhân viên -->
+            <aside class="card ranking-card">
+              <div class="ranking-section">
+                <h3 class="section-title">
+                  Top mặt hàng lợi nhuận cao (Tháng 11)
+                </h3>
+                <ul class="top-product-list">
+                  <li class="product-rank-item">
+                    <span class="rank-name"
+                      >1. Sữa tươi Vinamilk 1L (Thùng)</span
+                    >
+                    <span class="rank-profit">14.800.000 đ</span>
+                  </li>
+                  <li class="product-rank-item">
+                    <span class="rank-name">2. Gạo ST25 Túi 5kg</span>
+                    <span class="rank-profit">11.200.000 đ</span>
+                  </li>
+                  <li class="product-rank-item">
+                    <span class="rank-name">3. Dầu ăn Neptune 2L</span>
+                    <span class="rank-profit">8.600.000 đ</span>
+                  </li>
+                  <li class="product-rank-item">
+                    <span class="rank-name">4. Coca-Cola Lon 330ml</span>
+                    <span class="rank-profit">5.400.000 đ</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="ranking-section">
+                <h3 class="section-title">Hiệu quả theo nhân viên bán hàng</h3>
+                <div class="staff-list">
+                  <div class="staff-card">
+                    <div class="staff-row">
+                      <span class="staff-name">Trần Thị Bình</span>
+                      <span class="staff-orders">86 hóa đơn</span>
+                    </div>
+                    <p class="staff-metrics">
+                      Doanh thu: 98,4 tr &bull; Lãi: 23,5 tr
+                    </p>
+                  </div>
+
+                  <div class="staff-card">
+                    <div class="staff-row">
+                      <span class="staff-name">Nguyễn Minh Khoa</span>
+                      <span class="staff-orders">64 hóa đơn</span>
+                    </div>
+                    <p class="staff-metrics">
+                      Doanh thu: 87,2 tr &bull; Lãi: 20,9 tr
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

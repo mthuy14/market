@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Duyệt chiết khấu đặc thù - Minh Tâm Mart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="discounting.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar điều hướng -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="brand-header">
+            <div class="brand-icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="8" cy="21" r="1"></circle>
+                <circle cx="19" cy="21" r="1"></circle>
+                <path
+                  d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                ></path>
+              </svg>
+            </div>
+            <div class="brand-info">
+              <h1 class="brand-name">Minh Tâm Mart</h1>
+              <p class="brand-sub">Quản lý Siêu thị</p>
+            </div>
+          </div>
+
+          <nav class="sidebar-nav">
+            <a href="../POS-(UC-03)/pos.html" class="nav-item">Bán hàng POS</a>
+            <a href="../production-(UC-02)/productions.html" class="nav-item"
+              >Hàng hóa &amp; Bảng giá</a
+            >
+            <a href="../customers-(UC-01)/customers.html" class="nav-item"
+              >Hồ sơ khách hàng</a
+            >
+            <a
+              href="../discount-(UC-04)/discounting.html"
+              class="nav-item active"
+              >Duyệt chiết khấu</a
+            >
+            <a href="../storage-(UC-05)/storage.html" class="nav-item"
+              >Nhập / Xuất kho</a
+            >
+            <a href="../checking(UC-06)/checking.html" class="nav-item"
+              >Kiểm kê &amp; Cảnh báo</a
+            >
+            <a href="../dashborad-(UC-07)/dashboard.html" class="nav-item"
+              >Thống kê doanh thu</a
+            >
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <p class="shift-info">Ca làm việc: Ca sáng</p>
+          <p class="pos-status">Hệ thống đồng bộ &bull; Online</p>
+        </div>
+      </aside>
+
+      <!-- Khu vực nội dung chính -->
+      <div class="main-area">
+        <!-- Topbar -->
+        <header class="topbar">
+          <h2 class="page-title">
+            Duyệt chiết khấu đặc thù ngoài khung (UC-04)
+          </h2>
+          <div class="user-actions">
+            <span class="user-name">Lê Minh Tuấn &bull; Quản lý</span>
+            <a href="../01-dang-nhap/login.html" class="btn-logout"
+              >Đăng xuất</a
+            >
+          </div>
+        </header>
+
+        <!-- Nội dung trang -->
+        <main class="page-content">
+          <!-- Thẻ yêu cầu #YC-001 (Có cảnh báo bán lỗ) -->
+          <section class="request-card request-danger">
+            <div class="request-header">
+              <div class="request-title-group">
+                <h3 class="request-title">
+                  Yêu cầu #YC-001 &bull; Hóa đơn #HD20261127-002
+                </h3>
+                <span class="badge badge-pending">Chờ duyệt</span>
+                <span class="badge badge-loss">Cảnh báo bán lỗ</span>
+              </div>
+              <span class="request-meta"
+                >NV đề nghị: Trần Thị Bình &bull; 10:25 27/11/2026</span
+              >
+            </div>
+
+            <p class="request-desc">
+              Khách hàng: Đại lý Tạp hóa Minh (Đại lý &bull; CK khung 8%)
+              &nbsp;|&nbsp; Lý do: Đại lý lấy 10 túi Gạo ST25 xin chiết khấu 12%
+            </p>
+
+            <div class="profit-strip">
+              <div class="metric-item">
+                <span class="metric-label">Tổng tiền hàng</span>
+                <span class="metric-value">1.620.000 đ</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Mức CK đề xuất</span>
+                <span class="metric-value text-blue">12,0%</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Doanh thu dự kiến</span>
+                <span class="metric-value">1.425.600 đ</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Tổng giá vốn</span>
+                <span class="metric-value">1.450.000 đ</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Biên lợi nhuận dự kiến</span>
+                <span class="metric-value text-danger">-1,71% (-24.400 đ)</span>
+              </div>
+            </div>
+
+            <div class="request-actions">
+              <button type="button" class="btn btn-approve">
+                Phê duyệt điện tử
+              </button>
+              <button type="button" class="btn btn-reject">
+                Từ chối (nhập lý do)
+              </button>
+              <button type="button" class="btn btn-adjust">
+                Điều chỉnh về mức 9% (+1,7% lãi)
+              </button>
+            </div>
+          </section>
+
+          <!-- Thẻ yêu cầu #YC-002 -->
+          <section class="request-card">
+            <div class="request-header">
+              <div class="request-title-group">
+                <h3 class="request-title">
+                  Yêu cầu #YC-002 &bull; Hóa đơn #HD20261127-005 &bull; Siêu thị
+                  Mini Hoàng Phát
+                </h3>
+                <span class="badge badge-pending">Chờ duyệt</span>
+              </div>
+              <span class="request-summary-green">
+                Xin CK: 15% &bull; Giá vốn: 7.000.000 đ &bull; Biên lãi: +17,6%
+              </span>
+            </div>
+
+            <div class="request-actions mt-14">
+              <button type="button" class="btn btn-approve">
+                Phê duyệt điện tử
+              </button>
+              <button type="button" class="btn btn-reject">Từ chối</button>
+            </div>
+          </section>
+
+          <!-- Bảng lịch sử duyệt chiết khấu -->
+          <section class="table-card">
+            <div class="table-responsive">
+              <table class="approval-table">
+                <thead>
+                  <tr>
+                    <th>Mã YC</th>
+                    <th>Hóa đơn</th>
+                    <th>Khách hàng</th>
+                    <th class="text-center">CK xin</th>
+                    <th class="text-center">Biên lãi</th>
+                    <th>Người duyệt</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th>Lý do / Ghi chú</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-id">YC-000</td>
+                    <td class="col-invoice">HD20261126-019</td>
+                    <td class="col-customer">Nguyễn Thị Mai Hương</td>
+                    <td class="text-center col-discount">11%</td>
+                    <td class="text-center col-margin margin-positive">
+                      +19,4%
+                    </td>
+                    <td class="col-approver">Lê Minh Tuấn</td>
+                    <td class="text-center">
+                      <span class="badge badge-approved">Đã duyệt</span>
+                    </td>
+                    <td class="col-note">Đơn mua quà Tết</td>
+                  </tr>
+
+                  <tr>
+                    <td class="col-id">YC-999</td>
+                    <td class="col-invoice">HD20261125-041</td>
+                    <td class="col-customer">Đại lý Tạp hóa Minh</td>
+                    <td class="text-center col-discount">14%</td>
+                    <td class="text-center col-margin margin-negative">
+                      -3,2%
+                    </td>
+                    <td class="col-approver">Lê Minh Tuấn</td>
+                    <td class="text-center">
+                      <span class="badge badge-rejected">Từ chối</span>
+                    </td>
+                    <td class="col-note">Dưới giá vốn nhập</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
